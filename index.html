@@ -117,10 +117,9 @@
             }
         }
 
-
         /* =========================================
-   🌟 MODERN TOAST NOTIFICATION (POPUP)
-========================================= */
+           🌟 MODERN TOAST NOTIFICATION (POPUP)
+        ========================================= */
         #toast-container {
             position: fixed;
             top: 20px;
@@ -132,8 +131,8 @@
         }
 
         .toast-message {
-            background-color: var(--white);
-            color: var(--text-dark);
+            background-color: var(--white, #ffffff);
+            color: var(--text-dark, #333333);
             padding: 15px 25px;
             border-radius: 8px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -289,7 +288,6 @@
                 <div class="divider"></div>
             </div>
             <div class="courses-grid">
-
                 <!-- Course 1 -->
                 <div class="course-card">
                     <div class="course-icon"><i class="fas fa-microphone-alt"></i></div>
@@ -322,7 +320,6 @@
                         style="margin-top: 20px; padding: 10px 20px; font-size: 0.9rem; width: 100%;">View Details &
                         Enroll</a>
                 </div>
-
             </div>
         </div>
     </section>
@@ -577,6 +574,37 @@
             margin-top: 3px;
         }
 
+
+
+        /* Google Maps Link Style */
+        .map-location-link {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            text-decoration: none;
+            color: #a0aabf;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .map-location-link i {
+            color: #F8B500;
+            font-size: 1.2rem;
+            margin-top: 3px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Hover Effect - Text color change aur Icon bounce */
+        .map-location-link:hover {
+            color: #F8B500;
+            /* Text turns Academy Yellow */
+        }
+
+        .map-location-link:hover i {
+            transform: translateY(-3px) scale(1.1);
+            /* Icon slightly bounces up */
+        }
+
         /* ================= BOTTOM BAR ================= */
         .footer-bottom-bar {
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -672,7 +700,6 @@
 
                 <!-- 1. Brand & About -->
                 <div class="footer-widget">
-                    <!-- LOGO AREA: Replace src with your actual logo path. If logo fails, the text "SELA" will still look premium -->
                     <a href="index.html" class="footer-brand">
                         <!-- <img src="logo.png" alt="SELA Logo" class="footer-logo-img"> -->
                         <i class="fas fa-graduation-cap"></i>
@@ -689,9 +716,8 @@
                                 class="fab fa-facebook-f"></i></a>
                         <a href="https://www.instagram.com/p/DWvqgo3jA4A/?igsh=MWlsZDg2ZHNpOXFvZQ==" target="_blank"><i
                                 class="fab fa-instagram"></i></a>
-                        <a href="https://www.tiktok.com/@the.sela7?_r=1&_t=ZP-968cOEnILjb" target="_blank">
-                            <i class="fab fa-tiktok"></i>
-                        </a>
+                        <a href="https://www.tiktok.com/@the.sela7?_r=1&_t=ZP-968cOEnILjb" target="_blank"><i
+                                class="fab fa-tiktok"></i></a>
                         <a href="https://youtube.com/@the.sela7?si=ZFDea6LoRS3WrPsi" target="_blank"><i
                                 class="fab fa-youtube"></i></a>
                     </div>
@@ -724,9 +750,13 @@
                 <div class="footer-widget">
                     <h3>Contact Us</h3>
                     <ul class="footer-contact-info">
+                        <!-- Replace this specific list item in the Footer Contact Info -->
                         <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>SELA Campus, RingRoad Dircolony near shaheed aby masjd peshawar.</span>
+                            <a href="https://www.google.com/maps?q=33°58'60.0%22N+71°34'56.1%22E" target="_blank"
+                                class="map-location-link">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>SELA Campus, RingRoad Dircolony near shaheed aby masjd peshawar.</span>
+                            </a>
                         </li>
                         <li>
                             <i class="fas fa-phone-alt"></i>
@@ -753,17 +783,11 @@
             </div>
         </div>
     </footer>
-    <!-- 
-    🔥 SUPER FIX: Floating Store Button Properly Linking to store.html 🔥 -->
-    <!-- <a href="store.html" class="floating-store-btn" title="Visit SELA Store">
-        <i class="fas fa-shopping-cart"></i>
-    </a> -->
 
     <!-- 🔥 NEW: Super Version Floating Store Button 🔥 -->
-    <a href="./store.html" class="floating-store-btn">
+    <a href="store.html" class="floating-store-btn">
         <i class="fas fa-shopping-cart"></i>
     </a>
-
 
     <!-- Mobile Menu Script -->
     <script>
@@ -771,21 +795,19 @@
         const navLinks = document.querySelector('.nav-links');
 
         // Jab hamburger par click ho toh 'active' class toggle karo
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Jab user kisi link par click kare toh menu wapas band ho jaye
-        document.querySelectorAll('.nav-links li a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
             });
-        });
+
+            // Jab user kisi link par click kare toh menu wapas band ho jaye
+            document.querySelectorAll('.nav-links li a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                });
+            });
+        }
     </script>
-</body>
-
-</html>
-
 </body>
 
 </html>
